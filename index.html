@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برعي ميم خاء</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f0f2f5; padding: 10px; }
+        .container { max-width: 500px; margin: 0 auto; background: white; border-radius: 15px; padding: 15px; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 15px; font-size: 22px; }
+        .messages-box { height: 350px; border: 1px solid #ddd; border-radius: 10px; padding: 10px; overflow-y: auto; margin-bottom: 15px; background-color: #fafafa; }
+        .message { background: #e3f2fd; padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; display: block; }
+        .warning { background: #ffebee; color: #b71c1c; font-weight: bold; }
+        .input-area { display: flex; gap: 8px; }
+        #messageInput { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+        #sendBtn { padding: 10px 18px; background-color: #2196f3; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💬 برعي ميم خاء</h1>
+        <div class="messages-box" id="messagesBox"></div>
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="اكتب رسالتك هنا...">
+            <button id="sendBtn">إرسال</button>
+        </div>
+    </div>
+    <script>
+        const messagesBox = document.getElementById('messagesBox');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const suspiciousWords = ['تحويل بنك', 'إشعار بنك', 'ربح سريع', 'هدية مجانية', 'كلمة المرور', 'رقم الحساب'];
+        function loadMessages() {
+            const saved = localStorage.getItem('borayMessages');
+            if(saved) { const arr = JSON.parse(saved); arr.forEach(msg => displayMessage(msg.text, msg.isWarning)); }
+        }
+        function displayMessage(text, isWarning = false) {
+            const div = document.createElement('div');
+            div.className = 'message' + (isWarning ? ' warning' : '');
+            div.textContent = text;
+            messagesBox.appendChild(div);
+            messagesBox.scrollTop = messagesBox.scrollHeight;
+        }
+        function saveMessage(text, isWarning) {
+            const saved = localStorage.getItem('borayMessages');
+            let arr = saved ? JSON.parse(saved) : [];
+            arr.push({text, isWarning});
+            localStorage.setItem('borayMessages', JSON.stringify(arr));
+        }
+        function checkMessage(text) {
+            for(let word of suspiciousWords) if(text.toLowerCase().includes(word.toLowerCase())) return true;
+            return false;
+        }
+        sendBtn.addEventListener('click', () => {
+            const text = messageInput.value.trim();
+            if(!text) return;
+            const isWarning = checkMessage(text);
+            displayMessage(text, isWarning);
+            saveMessage(text, isWarning);
+            messageInput.value = '';
+        });
+        loadMessages();
+    </script>
+</body>
+</html>
