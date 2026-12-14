@@ -1,15 +1,42 @@
 
-<!DOCTYPE html>
+<!DOCTYPE html// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBsdbS_AJzr9vZkf9xyqczIROOykYo19QQ",storageBucket: "baraimkh.appspot.com",
+
+  authDomain: "baraimkh.firebaseapp.com",
+  projectId: "baraimkh",
+  storageBucket: "baraimkh.firebasestorage.app",
+  messagingSenderId: "436333099699",
+  appId: "1:436333099699:web:4c2df966e6d7ef33b3cec6",
+  measurementId: "G-8FJBWF5R36"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barai M.Kh</title>
-    <style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="https://cdn.jsdelivr.net/npm/firebase@9.23.0/firebase-app-compat.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/firebase@9.23.0/firebase-database-compat.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/firebase@9.23.0/firebase-storage-compat.min.js"></script>
+    <title>برعي ميم خاء</title>
+    <style>https://console.firebase.google.com/project/baraimkh/database/baraimkh-default-rtdb/data/~2F
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
         body { background-color: #0a2e1f; min-height: 100vh; overflow-x: hidden; }
 
-        /* شاشة التحميل والبداية */
+        /* شاشة البداية والتحميل */
         .start-screen {
             position: fixed;
             top: 0;
@@ -44,7 +71,7 @@
             font-weight: 600;
             margin-bottom: 8px;
         }
-        .app-name-en {
+        .app-subtitle {
             color: #81c784;
             font-size: 16px;
             margin-bottom: 40px;
@@ -74,7 +101,6 @@
             stroke-dashoffset: 70;
             transform: rotate(-90deg);
             transform-origin: center;
-            transition: stroke-dashoffset 0.5s ease;
         }
         .progress-text {
             position: absolute;
@@ -97,9 +123,18 @@
             padding: 10px 0;
             border-bottom: 1px solid rgba(76, 175, 80, 0.15);
         }
-        .status-label { color: #c8e6c9; font-size: 14px; }
-        .status-value.connected { color: #4CAF50; font-size: 13px; }
-        .status-value.pending { color: #90a4ae; font-size: 13px; }
+        .status-label {
+            color: #c8e6c9;
+            font-size: 14px;
+        }
+        .status-value.connected {
+            color: #4CAF50;
+            font-size: 13px;
+        }
+        .status-value.pending {
+            color: #90a4ae;
+            font-size: 13px;
+        }
         .continue-btn {
             margin-top: 35px;
             background: linear-gradient(90deg, #4CAF50, #388e3c);
@@ -111,9 +146,10 @@
             cursor: pointer;
             font-weight: 600;
             box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
-            transition: transform 0.2s;
         }
-        .continue-btn:active { transform: scale(0.97); }
+        .continue-btn:active {
+            transform: scale(0.97);
+        }
 
         /* صفحة تسجيل الاسم */
         .login-screen {
@@ -135,9 +171,20 @@
             text-align: center;
             border: 1px solid rgba(76, 175, 80, 0.2);
         }
-        .login-icon { font-size: 50px; margin-bottom: 15px; }
-        .login-title { color: #ffffff; font-size: 22px; margin-bottom: 5px; }
-        .login-subtitle { color: #a5d6a7; font-size: 14px; margin-bottom: 25px; }
+        .login-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .login-title {
+            color: #ffffff;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        .login-subtitle {
+            color: #a5d6a7;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
         .name-input {
             width: 100%;
             padding: 14px 18px;
@@ -149,8 +196,13 @@
             text-align: center;
             margin-bottom: 20px;
         }
-        .name-input::placeholder { color: #81c784; }
-        .name-input:focus { outline: none; border-color: #4CAF50; }
+        .name-input::placeholder {
+            color: #81c784;
+        }
+        .name-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
         .enter-app-btn {
             width: 100%;
             padding: 13px;
@@ -180,12 +232,20 @@
             position: sticky;
             top: 0;
         }
-        .chat-header-icon { font-size: 26px; }
-        .chat-header-info h2 { color: white; font-size: 18px; }
-        .chat-header-info p { color: #a5d6a7; font-size: 13px; }
+        .chat-header-icon {
+            font-size: 26px;
+        }
+        .chat-header-info h2 {
+            color: white;
+            font-size: 18px;
+        }
+        .chat-header-info p {
+            color: #a5d6a7;
+            font-size: 13px;
+        }
         .messages-area {
             padding: 15px;
-            padding-bottom: 90px;
+            padding-bottom: 120px;
         }
         .msg-bubble {
             background: rgba(255, 255, 255, 0.06);
@@ -195,13 +255,21 @@
             max-width: 80%;
             border: 1px solid rgba(76, 175, 80, 0.15);
         }
-        .msg-sender { color: #81c784; font-size: 12px; margin-bottom: 4px; }
-        .msg-text { color: #ffffff; font-size: 15px; line-height: 1.5; }
-        .warning-msg {
-            background: rgba(244, 67, 54, 0.1);
-            border-color: rgba(244, 67, 54, 0.3);
+        .msg-sender {
+            color: #81c784;
+            font-size: 12px;
+            margin-bottom: 4px;
         }
-        .warning-text { color: #ef9a9a; }
+        .msg-text {
+            color: #ffffff;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .msg-image {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 5px;
+        }
         .system-note {
             text-align: center;
             color: #66bb6a;
@@ -218,6 +286,7 @@
             display: flex;
             gap: 10px;
             border-top: 1px solid rgba(76, 175, 80, 0.2);
+            align-items: center;
         }
         .msg-input {
             flex: 1;
@@ -228,8 +297,10 @@
             color: white;
             font-size: 15px;
         }
-        .msg-input::placeholder { color: #81c784; }
-        .send-msg-btn {
+        .msg-input::placeholder {
+            color: #81c784;
+        }
+        .send-msg-btn, .image-btn, .audio-btn {
             width: 46px;
             height: 46px;
             background: #4CAF50;
@@ -238,6 +309,9 @@
             border-radius: 50%;
             font-size: 18px;
             cursor: pointer;
+        }
+        #imageFile, #audioFile {
+            display: none;
         }
     </style>
 </head>
@@ -248,18 +322,16 @@
         <div class="app-logo">
             <span class="logo-check">✓</span>
         </div>
-        <h1 class="app-name">Barai M.Kh</h1>
-        <p class="app-name-en">برعي ميم خاء</p>
+        <h1 class="app-name">برعي ميم خاء</h1>
+        <p class="app-subtitle">Barai M.Kh</p>
         <p class="loading-text">System Initializing</p>
-        
         <div class="progress-circle">
             <svg width="100" height="100" viewBox="0 0 100 100">
                 <circle class="circle-bg" cx="50" cy="50" r="45"/>
-                <circle class="circle-progress" cx="50" cy="50" r="45" id="progressCircle"/>
+                <circle class="circle-progress" cx="50" cy="50" r="45"/>
             </svg>
-            <div class="progress-text" id="progressPercent">78%</div>
+            <div class="progress-text">78%</div>
         </div>
-
         <div class="status-list">
             <div class="status-item">
                 <span class="status-label">1. Network Connection</span>
@@ -278,7 +350,6 @@
                 <span class="status-value pending">Pending</span>
             </div>
         </div>
-
         <button class="continue-btn" id="continueBtn">ابدأ الاستخدام ✅</button>
     </div>
 
@@ -298,7 +369,7 @@
         <div class="chat-header">
             <span class="chat-header-icon">💬</span>
             <div class="chat-header-info">
-                <h2>Barai M.Kh</h2>
+                <h2>برعي ميم خاء</h2>
                 <p id="userGreeting">مرحباً</p>
             </div>
         </div>
@@ -306,71 +377,97 @@
             <div class="system-note">✅ تم الاتصال — أنت متصل الآن</div>
         </div>
         <div class="input-area">
+            <input type="file" id="imageFile" accept="image/*">
+            <button class="image-btn" onclick="document.getElementById('imageFile').click()">🖼️</button>
+
+            <input type="file" id="audioFile" accept="audio/*">
+            <button class="audio-btn" onclick="document.getElementById('audioFile').click()">🎤</button>
+
             <input type="text" id="messageField" class="msg-input" placeholder="اكتب رسالتك...">
             <button id="sendMsgBtn" class="send-msg-btn">➤</button>
         </div>
     </div>
 
     <script>
-        const forbidden = ['تحويل بنك', 'إشعار بنك', 'ربح سريع', 'هدية مجانية', 'كلمة المرور', 'رقم الحساب', 'معلومات بنكية'];
-        let currentUser = '';
+        // 📌 كل الفسحات هنا فاضية، أنت اللي هتملاها ببياناتك من Firebase
+        const firebaseConfig = {
+            apiKey: "",
+            authDomain: "",
+            databaseURL: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const storage = firebase.storage();
 
-        // زر المتابعة من شاشة البداية
-        document.getElementById('continueBtn').addEventListener('click', () => {
-            document.getElementById('startScreen').style.display = 'none';
-            document.getElementById('loginScreen').style.display = 'flex';
-        });
+        const startScreen = document.getElementById('startScreen');
+        const loginScreen = document.getElementById('loginScreen');
+        const chatScreen = document.getElementById('chatScreen');
+        const continueBtn = document.getElementById('continueBtn');
+        const enterChatBtn = document.getElementById('enterChatBtn');
+        const sendMsgBtn = document.getElementById('sendMsgBtn');
+        const userNameInput = document.getElementById('userName');
+        const messageField = document.getElementById('messageField');
+        const msgArea = document.getElementById('msgArea');
+        const userGreeting = document.getElementById('userGreeting');
+        const imageFile = document.getElementById('imageFile');
+        const audioFile = document.getElementById('audioFile');
+        let currentUserName = "";
 
-        // تسجيل الدخول بالاسم
-        document.getElementById('enterChatBtn').addEventListener('click', () => {
-            const name = document.getElementById('userName').value.trim();
-            if (!name) {
-                alert('يرجى كتابة اسمك أولاً ✅');
+        continueBtn.onclick = function(){
+            startScreen.style.display = "none";
+            loginScreen.style.display = "flex";
+        };
+
+        enterChatBtn.onclick = function(){
+            currentUserName = userNameInput.value.trim();
+            if(currentUserName === ""){
+                alert("اكتب اسمك أولاً!");
                 return;
             }
-            currentUser = name;
-            document.getElementById('userGreeting').textContent = 'مرحباً، ' + currentUser;
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('chatScreen').style.display = 'block';
-        });
+            loginScreen.style.display = "none";
+            chatScreen.style.display = "block";
+            userGreeting.innerText = "أهلاً بك يا " + currentUserName;
+        };
 
-        // إرسال الرسالة
-        function sendIt() {
-            const field = document.getElementById('messageField');
-            const text = field.value.trim();
-            if (!text) return;
+        sendMsgBtn.onclick = sendMessage;
+        messageField.onkeydown = function(e){
+            if(e.key === 'Enter') sendMessage();
+        };
 
-            let isWarning = false;
-            for (let word of forbidden) {
-                if (text.toLowerCase().includes(word.toLowerCase())) {
-                    isWarning = true;
-                    break;
-                }
-            }
-
-            const bubble = document.createElement('div');
-            bubble.className = 'msg-bubble' + (isWarning ? ' warning-msg' : '');
-            bubble.innerHTML = `
-                <div class="msg-sender">${currentUser}</div>
-                <div class="msg-text ${isWarning ? 'warning-text' : ''}">${text}</div>
-            `;
-            document.getElementById('msgArea').appendChild(bubble);
-
-            if (isWarning) {
-                const note = document.createElement('div');
-                note.className = 'system-note';
-                note.textContent = '⚠️ تنبيه: هذه الرسالة قد تحتوي على محتوى غير آمن!';
-                document.getElementById('msgArea').appendChild(note);
-            }
-
-            field.value = '';
-            window.scrollTo(0, document.body.scrollHeight);
+        function sendMessage(){
+            const text = messageField.value.trim();
+            if(text === "") return;
+            database.ref('messages').push({
+                name: currentUserName,
+                text: text,
+                time: Date.now()
+            });
+            messageField.value = "";
         }
 
-        document.getElementById('sendMsgBtn').addEventListener('click', sendIt);
-        document.getElementById('messageField').addEventListener('keypress', e => {
-            if (e.key === 'Enter') sendIt();
-        });
-    </script>
-</body>
-</html>
+        imageFile.onchange = function(e){
+            const file = e.target.files[0];
+            if(!file) return;
+            const ref = storage.ref('images/' + Date.now() + '_' + file.name);
+            ref.put(file).then(function(){
+                ref.getDownloadURL().then(function(url){
+                    database.ref('messages').push({
+                        name: currentUserName,
+                        image: url,
+                        time: Date.now()
+                    });
+                });
+            });
+        };
+
+        audioFile.onchange = function(e){
+            const file = e.target.files[0];
+            if(!file) return;
+            const ref = storage.ref('audio/' + Date.now() + '_' + file.name);
+            ref.put(file).then(function(){
+                ref.getDownloadURL().then(function(url){
+                    database.ref('messages').push({
