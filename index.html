@@ -193,5 +193,25 @@
             renderList();
         }
     </script>
-</body>
+</body><!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBSdbsdS_AJzr9vZkf9xyqcZIRO",
+  authDomain: "baraimkh.firebaseapp.com",
+  databaseURL: "https://baraimkh-default-rtdb.firebaseio.com",
+  projectId: "baraimkh",
+  storageBucket: "baraimkh.appspot.com",
+  messagingSenderId: "436333099699",
+  appId: "1:436333099699:web:eec2bee323057b5f4c5d7e",
+  measurementId: "G-CM1YFQK6ZY"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+</script>
+
 </html>
+ربط Firebase
