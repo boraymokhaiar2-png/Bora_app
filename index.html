@@ -63,7 +63,47 @@
             margin: 10px 0;
         }
     </style>
-</head>
+</head><!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBsdbS_AJzr9vZkf9xyqczIROOykYo19QQ",
+  authDomain: "baraimkh.firebaseapp.com",
+  databaseURL: "https://baraimkh-default-rtdb.firebaseio.com",
+  projectId: "baraimkh",
+  storageBucket: "baraimkh.firebasestorage.app",
+  messagingSenderId: "436333099699",
+  appId: "1:436333099699:web:eec2bee32305a95db3cec6",
+  measurementId: "G-CM1YFQK6ZY"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// حفظ أمانة جديدة
+async function حفظ_أمانة(الاسم, المبلغ, ملاحظات) {
+  const مرجع = db.ref("امانات").push();
+  await مرجع.set({
+    الاسم: الاسم,
+    المبلغ: المبلغ,
+    ملاحظات: ملاحظات || "",
+    التاريخ: new Date().toISOString()
+  });
+  console.log("✅ تم الحفظ في السحاب بنجاح!");
+  return true;
+}
+
+// جلب كل الأمانات وتحديثها تلقائياً
+function جلب_الأمانات(دالة_الناتج) {
+  db.ref("امانات").on("value", (البيانات) => {
+    const قيمة = البيانات.val() || {};
+    دالة_الناتج(قيمة);
+  });
+}
+</script>
+
 <body<link rel="manifest" href="manifest.json">
 
     <div class="container">
